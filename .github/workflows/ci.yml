@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check out opencost-plugins for local replace directive
+        run: git clone --depth 1 https://github.com/opencost/opencost-plugins.git ../opencost-plugins
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -37,6 +40,9 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check out opencost-plugins for local replace directive
+        run: git clone --depth 1 https://github.com/opencost/opencost-plugins.git ../opencost-plugins
 
       - name: Set up Go
         uses: actions/setup-go@v5
