@@ -3,40 +3,40 @@ package ocostsplitter_test
 import (
 	"testing"
 
-	ocostsplitterplugin "github.com/rahmankhanjohn/ocost-splitter-gpu/ocostsplitterplugin"
 	"github.com/opencost/opencost/core/pkg/model/pb"
+	ocostsplitterplugin "github.com/rahmankhanjohn/ocost-splitter-gpu/ocostsplitterplugin"
 )
 
 func TestParseAllocations(t *testing.T) {
 	resp := &pb.CustomCostResponse{
 		Costs: []*pb.CustomCost{
 			{
-				Id:                "alloc-1",
-				ResourceName:      "pod-1",
-				Zone:              "cluster-1",
-				BilledCost:        100.0,
-				UsageQuantity:     4.0,
-				Labels:            map[string]string{"namespace": "default", "pod": "pod-1", "container": "app"},
-				ProviderId:        "provider-1",
-				ChargeCategory:    "compute",
-				ResourceType:      "pod",
-				UsageUnit:         "cpu",
-				ListCost:          120.0,
-				ListUnitPrice:     30.0,
+				Id:             "alloc-1",
+				ResourceName:   "pod-1",
+				Zone:           "cluster-1",
+				BilledCost:     100.0,
+				UsageQuantity:  4.0,
+				Labels:         map[string]string{"namespace": "default", "pod": "pod-1", "container": "app"},
+				ProviderId:     "provider-1",
+				ChargeCategory: "compute",
+				ResourceType:   "pod",
+				UsageUnit:      "cpu",
+				ListCost:       120.0,
+				ListUnitPrice:  30.0,
 			},
 			{
-				Id:                "alloc-2",
-				ResourceName:      "pod-2",
-				Zone:              "cluster-1",
-				BilledCost:        200.0,
-				UsageQuantity:     8.0,
-				Labels:            map[string]string{"namespace": "default", "pod": "pod-2", "container": "app"},
-				ProviderId:        "provider-2",
-				ChargeCategory:    "compute",
-				ResourceType:      "pod",
-				UsageUnit:         "cpu",
-				ListCost:          240.0,
-				ListUnitPrice:     30.0,
+				Id:             "alloc-2",
+				ResourceName:   "pod-2",
+				Zone:           "cluster-1",
+				BilledCost:     200.0,
+				UsageQuantity:  8.0,
+				Labels:         map[string]string{"namespace": "default", "pod": "pod-2", "container": "app"},
+				ProviderId:     "provider-2",
+				ChargeCategory: "compute",
+				ResourceType:   "pod",
+				UsageUnit:      "cpu",
+				ListCost:       240.0,
+				ListUnitPrice:  30.0,
 			},
 		},
 	}
@@ -88,18 +88,18 @@ func TestParseAllocationsEmpty(t *testing.T) {
 func TestBuildRows(t *testing.T) {
 	allocations := []ocostsplitterplugin.Allocation{
 		{
-			Name:        "pod-1",
-			Cost:        100.0,
-			SharedCost:  50.0,
-			Namespace:   "default",
-			Pod:         "pod-1",
+			Name:       "pod-1",
+			Cost:       100.0,
+			SharedCost: 50.0,
+			Namespace:  "default",
+			Pod:        "pod-1",
 		},
 		{
-			Name:        "pod-2",
-			Cost:        200.0,
-			SharedCost:  100.0,
-			Namespace:   "default",
-			Pod:         "pod-2",
+			Name:       "pod-2",
+			Cost:       200.0,
+			SharedCost: 100.0,
+			Namespace:  "default",
+			Pod:        "pod-2",
 		},
 	}
 
@@ -350,11 +350,11 @@ func TestAllocationLabel(t *testing.T) {
 
 func TestAllocationMarshalJSON(t *testing.T) {
 	alloc := ocostsplitterplugin.Allocation{
-		ID:          "alloc-1",
-		Name:        "pod-1",
-		Cost:        100.0,
-		SharedCost:  50.0,
-		Namespace:   "default",
+		ID:         "alloc-1",
+		Name:       "pod-1",
+		Cost:       100.0,
+		SharedCost: 50.0,
+		Namespace:  "default",
 	}
 
 	data, err := alloc.MarshalJSON()

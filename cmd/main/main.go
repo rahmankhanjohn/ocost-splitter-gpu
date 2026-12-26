@@ -9,11 +9,11 @@ import (
 
 	"github.com/hashicorp/go-plugin"
 	commonconfig "github.com/opencost/opencost-plugins/pkg/common/config"
-	ocostsplitterplugin "github.com/rahmankhanjohn/ocost-splitter-gpu/ocostsplitterplugin"
 	"github.com/opencost/opencost/core/pkg/log"
 	"github.com/opencost/opencost/core/pkg/model/pb"
 	"github.com/opencost/opencost/core/pkg/opencost"
 	ocplugin "github.com/opencost/opencost/core/pkg/plugin"
+	ocostsplitterplugin "github.com/rahmankhanjohn/ocost-splitter-gpu/ocostsplitterplugin"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -66,14 +66,14 @@ func (o *OcostSplitterSource) GetCustomCosts(req *pb.CustomCostRequest) []*pb.Cu
 
 		log.Debugf("processing ocost-splitter window %v", target)
 		result := o.processWindow(target)
-		results = append(results, &result)
+		results = append(results, result)
 	}
 
 	return results
 }
 
-func (o *OcostSplitterSource) processWindow(window opencost.Window) pb.CustomCostResponse {
-	ccResp := pb.CustomCostResponse{
+func (o *OcostSplitterSource) processWindow(window opencost.Window) *pb.CustomCostResponse {
+	ccResp := &pb.CustomCostResponse{
 		Metadata:   map[string]string{"api_client_version": "v1"},
 		CostSource: "cost_splitting",
 		Domain:     "ocost-splitter",
