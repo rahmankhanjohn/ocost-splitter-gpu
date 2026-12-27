@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -16,6 +17,8 @@ type Splitter struct {
 	lastErr  error
 	stopChan chan struct{}
 	doneChan chan struct{}
+	stopOnce sync.Once
+	started  atomic.Bool
 }
 
 // SplitResult contains the result of a split operation.
@@ -39,13 +42,17 @@ func NewSplitter(config *OcostSplitterConfig) *Splitter {
 
 // Start begins the health check loop.
 func (s *Splitter) Start(ctx context.Context) {
+	s.started.Store(true)
 	go s.healthCheckLoop(ctx)
 }
 
-// Stop signals the health check loop to stop.
+// Stop signals the health check loop to stop. It is safe to call Stop
+// multiple times, and safe to call it without a prior Start.
 func (s *Splitter) Stop() {
-	close(s.stopChan)
-	<-s.doneChan
+	s.stopOnce.Do(func() { close(s.stopChan) })
+	if s.started.Load() {
+		<-s.doneChan
+	}
 }
 
 // IsHealthy returns whether the splitter is currently healthy.
